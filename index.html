@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161124">
+<title>Heartbound | A little adventure for two</title>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="game.js?v=3" defer></script>
+</head>
+<body>
+<main class="shell">
+<header><div class="brand"><span>♥</span> HEARTBOUND</div><div class="actions"><button id="journal">▤ <span>Memories</span></button><button id="sound" aria-label="Enable sound" aria-pressed="false">♫</button></div></header>
+<section class="game" aria-label="Heartbound game">
+<canvas width="480" height="250" aria-label="Pixel art platform game"></canvas>
+<div class="hud"><span id="chapter"></span><span id="hearts"></span></div>
+<div id="overlay" class="overlay">
+<div class="panel">
+<div class="emblem" id="emblem" aria-hidden="true"></div>
+<div class="eyebrow" id="eyebrow">A LITTLE ADVENTURE FOR TWO</div>
+<h1 id="title">Heartbound<span>♥</span></h1>
+<p id="message">Follow the hearts, rediscover our little moments,<br class="wide"> and find me where the stars come out.</p>
+<form id="date-form" hidden>
+<label for="date-choice">Pick a day for our date</label>
+<div class="date-fields">
+<input id="date-choice" name="date" type="date" autocomplete="off" required>
+<button class="primary" type="submit">Confirm date</button>
+</div>
+<div id="date-status" role="status"></div>
+</form>
+<button class="primary" id="action">▶ &nbsp; Begin adventure</button>
+</div>
+</div>
+</section>
+<div class="under"><span id="hint">Collect every heart to unlock the next memory.</span><div class="keys"><span><kbd>←</kbd> <kbd>→</kbd> Move</span><span><kbd>SPACE</kbd> Jump</span></div></div>
+<div class="touch" role="group" aria-label="Touch controls"><div class="direction"><button type="button" data-key="ArrowLeft" aria-label="Move left">&larr;</button><button type="button" data-key="ArrowRight" aria-label="Move right">&rarr;</button></div><button type="button" data-key="Space">Jump</button></div>
+<footer>MADE WITH <b>♥</b> FOR YOU</footer>
+</main>
+</body>
+</html>

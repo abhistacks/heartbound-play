@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap');
+:root{color-scheme:dark;--pink:#ff9cba;--ink:#171122;--muted:#bfb0cb;--pixel:"Press Start 2P",monospace}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 12%,#2b1c3c 0,transparent 65%),#15101f;color:#fff1f8;font:16px "DM Sans",system-ui,sans-serif;display:grid;place-items:center;padding:24px}
+.shell{width:min(100%,1056px)}header,.under,.actions,.keys{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:17px}.brand{font:clamp(10px,2vw,14px) var(--pixel);letter-spacing:1px}.brand span,footer b{color:var(--pink);margin-right:4px}
+button{font:inherit;color:inherit;cursor:pointer;background:#2b2039;border:1px solid #564265;border-radius:8px;min-height:40px;padding:7px 13px}button:hover{filter:brightness(1.2)}button:focus-visible{outline:3px solid #fff;outline-offset:3px}button[aria-pressed=true]{color:var(--pink)}
+.game{position:relative;border:1px solid #6d4f7d;border-radius:16px;overflow:hidden;background:#362042;box-shadow:0 18px 70px #0d07199c;aspect-ratio:48/25}.game canvas{display:block;width:100%;height:100%;image-rendering:pixelated}.hud{position:absolute;inset:16px 17px auto;display:flex;justify-content:space-between;pointer-events:none;gap:6px}.hud span{background:#1e152ee8;border:1px solid #785779;padding:8px 10px;border-radius:6px;font-size:13px;font-weight:700}.hud span:empty{visibility:hidden}#hearts{color:#ffc1d5}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#27133154;padding:16px}.overlay[hidden]{display:none}.panel{text-align:center;background:#20142dea;border:1px solid #976687;border-radius:14px;width:min(100%,514px);padding:clamp(15px,3.2vw,37px) 18px;box-shadow:0 12px 50px #211026a8}.emblem{color:var(--pink);font-size:28px;line-height:1;margin-bottom:17px}.emblem:before{content:"✦";font-size:15px;margin-right:11px;color:#df9ed9}.emblem:after{content:"✦";font-size:15px;margin-left:11px;color:#df9ed9}.eyebrow,footer{letter-spacing:.21em;font-size:12px;font-weight:700;color:var(--pink)}h1{font:clamp(18px,4vw,38px)/1.35 var(--pixel);margin:15px 0 13px;letter-spacing:-.045em;text-shadow:3px 4px #8f3c67}h1 span{color:var(--pink);font:inherit;margin-left:8px}.panel p{color:#ead6ec;margin:0 auto 21px;line-height:1.5;max-width:390px;white-space:pre-line}.primary{background:#ff9cba;color:#35162e;border:1px solid #ffbcd1;box-shadow:0 4px #a65376;font-weight:700;padding:9px 19px}
+.under{margin-top:16px;color:var(--muted);font-size:14px}.keys{white-space:nowrap}kbd{font:11px monospace;color:#eedcf4;background:#30233d;border:1px solid #594667;border-radius:4px;padding:4px 6px}.touch{display:none;gap:10px;margin-top:12px}.touch button{touch-action:none;min-width:60px}.touch button:last-child{margin-left:auto}footer{text-align:center;margin-top:29px;color:#ab91b7}
+
+body {
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+.actions { flex-shrink: 0; }
+.actions button, .primary { min-height: 44px; }
+#sound { min-width: 44px; }
+.hud span { white-space: nowrap; }
+.game:has(.overlay:not([hidden])) .hud { visibility: hidden; }
+.overlay { overflow: auto; align-items: safe center; }
+.panel { overflow-wrap: anywhere; }
+.direction { display: flex; gap: 10px; }
+.touch button {
+  min-width: 64px;
+  min-height: 56px;
+  font-weight: 700;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.direction button { font-size: 24px; }
+.touch button[data-key="Space"] {
+  min-width: 94px;
+  color: #35162e;
+  background: var(--pink);
+  border-color: #ffbcd1;
+}
+.touch button:active { transform: translateY(2px); filter: brightness(.86); }
+
+@media (any-pointer: coarse), (max-width: 700px) {
+  .touch { display: flex; justify-content: space-between; }
+  .keys { display: none; }
+  .under { margin-top: 12px; }
+  footer { margin-top: 18px; }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .game { aspect-ratio: 300 / 250; }
+  header { gap: 6px; margin-bottom: 12px; }
+  .actions { gap: 6px; }
+  .actions button { padding-inline: 9px; font-size: 14px; }
+  .hud { inset: 8px 8px auto; }
+  .hud span { padding: 5px 7px; font-size: 12px; }
+  .overlay { padding: 10px; }
+  .panel { padding: 12px; }
+  .emblem { margin-bottom: 8px; font-size: 23px; }
+  h1 { font-size: clamp(15px, 4.4vw, 23px); margin-block: 12px 10px; }
+  .panel p { margin-bottom: 12px; font-size: 15px; }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  body {
+    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  .shell { width: min(100%, max(330px, calc((100svh - 152px) * 1.92))); }
+  header { margin-bottom: 6px; }
+  .touch { margin-top: 7px; }
+  .touch button { min-height: 48px; }
+  .under { margin-top: 6px; line-height: 1.2; }
+  footer, .emblem { display: none; }
+  .overlay { padding: 5px; }
+  .panel { padding: 9px 12px; }
+  h1 { font-size: clamp(14px, 4svh, 24px); margin-block: 8px; }
+  .panel p { margin-bottom: 8px; font-size: 14px; line-height: 1.25; }
+}
+
+@media (max-width: 360px) and (orientation: portrait) {
+  .emblem { display: none; }
+  .panel { padding: 10px; }
+  .eyebrow { letter-spacing: .15em; }
+  .panel p { line-height: 1.35; }
+}
+
+#date-form { display: grid; gap: 8px; justify-items: center; margin-bottom: 13px; }
+#date-form[hidden] { display: none; }
+#date-form label { color: #fbe4ef; font-size: 14px; font-weight: 700; }
+.date-fields { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.date-fields input {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 9px;
+  border: 1px solid #976687;
+  border-radius: 8px;
+  background: #2b2039;
+  color: inherit;
+  font: inherit;
+}
+#date-status { font-size: 14px; color: #ffc1d5; }
+#date-status:empty { display: none; }
+.game:has(#date-form:not([hidden])) .emblem { display: none; }
+.game:has(#date-form:not([hidden])) #action { font-size: 14px; }
+
+@media (max-width: 600px), (orientation: landscape) and (max-height: 560px) {
+  .game:has(#date-form:not([hidden])) {
+    aspect-ratio: auto;
+  }
+  .game:has(#date-form:not([hidden])) canvas {
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+  }
+  .game:has(#date-form:not([hidden])) .overlay {
+    position: relative;
+    min-height: 270px;
+  }
+}
